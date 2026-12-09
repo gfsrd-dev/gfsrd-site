@@ -15,17 +15,18 @@ import {
 
 export function NewsSection() {
   const [openAnnouncement, setOpenAnnouncement] = useState(false);
+  const [openNewsletter, setOpenNewsletter] = useState(false);
 
   return (
     <>
-      <section id="news-events" className="py-24 lg:py-32 bg-secondary/30">
+      <section id="news-events" className="py-14 lg:py-20 bg-secondary/30">
         <div className="container mx-auto px-4 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="flex flex-col md:flex-row md:items-end justify-between mb-12"
+            className="flex flex-col md:flex-row md:items-end justify-between mb-8"
           >
             <div>
               <span className="inline-block px-4 py-1.5 rounded-full bg-secondary text-secondary-foreground text-sm font-medium mb-4">
@@ -45,34 +46,63 @@ export function NewsSection() {
             </Button>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-[1fr_auto] gap-6 items-center">
 
             <motion.div
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="md:col-span-2 lg:col-span-3"
+              className="flex h-full"
             >
-              <Card className="border-primary/20 shadow-lg bg-gradient-to-r from-primary/5 to-secondary/10">
-                <CardContent className="p-8">
-                  <span className="inline-block px-3 py-1 rounded-full bg-primary text-white text-xs mb-4">
-                    📢 Featured Announcement
-                  </span>
+              <Card className="w-full border-primary/20 shadow-md bg-gradient-to-r from-primary/5 to-secondary/10 flex flex-col justify-between">
+                <CardContent className="p-6 flex flex-col justify-between h-full">
+                  <div>
+                    <span className="inline-block px-3 py-1 rounded-full bg-primary text-white text-xs mb-3">
+                      📢 Featured Announcement
+                    </span>
 
-                  <h3 className="text-2xl font-bold mb-3">
-                    International Summer Courses on Methodology for Development Research
-                  </h3>
+                    <h3 className="text-xl font-bold mb-2.5 leading-snug">
+                      International Summer Courses on Methodology for Development Research
+                    </h3>
 
-                  <p className="text-muted-foreground line-clamp-2 mb-6">
-                    Global Forum for Sustainable Rural Development in collaboration
-                    with National Institute of Technology, Malang, Indonesia is
-                    organising INTERNATIONAL SUMMER COURSES on Methodology for
-                    Development Research (Quantitative and Qualitative).
-                  </p>
+                    <p className="text-muted-foreground text-sm line-clamp-3 mb-5">
+                      Global Forum for Sustainable Rural Development in collaboration
+                      with National Institute of Technology, Malang, Indonesia is
+                      organising INTERNATIONAL SUMMER COURSES on Methodology for
+                      Development Research (Quantitative and Qualitative).
+                    </p>
+                  </div>
 
-                  <Button onClick={() => setOpenAnnouncement(true)}>
-                    Read More
-                  </Button>
+                  <div>
+                    <Button size="sm" onClick={() => setOpenAnnouncement(true)}>
+                      Read More
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="flex justify-center"
+            >
+              <Card className="w-fit border-primary/20 shadow-md bg-card overflow-hidden">
+                <CardContent className="p-0">
+                  <button
+                    type="button"
+                    onClick={() => setOpenNewsletter(true)}
+                    className="group block overflow-hidden focus:outline-none focus:ring-2 focus:ring-primary"
+                    aria-label="View Ruralist Newsletter of GFSRD poster"
+                  >
+                    <img
+                      src="/ruralist-newsletter.jpg"
+                      alt="Coming Soon - Ruralist Newsletter of GFSRD"
+                      className="max-h-[280px] w-auto object-contain block transition-transform duration-300 group-hover:scale-[1.02]"
+                    />
+                  </button>
                 </CardContent>
               </Card>
             </motion.div>
@@ -148,6 +178,23 @@ export function NewsSection() {
 
             </div>
 
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={openNewsletter} onOpenChange={setOpenNewsletter}>
+        <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl">
+              Ruralist — Newsletter of GFSRD
+            </DialogTitle>
+          </DialogHeader>
+          <div className="flex justify-center">
+            <img
+              src="/ruralist-newsletter.jpg"
+              alt="Coming Soon - Ruralist Newsletter of GFSRD"
+              className="max-h-[75vh] w-auto object-contain rounded-lg"
+            />
           </div>
         </DialogContent>
       </Dialog>

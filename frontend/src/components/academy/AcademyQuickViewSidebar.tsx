@@ -4,22 +4,19 @@ import { cn } from "@/lib/utils";
 
 export type AcademySection =
   | "about-us"
-  | "plan"
+  | "activities"
   | "people-head"
   | "people-team"
-  | "join-us"
-  | "conclusion";
+  | "join-us";
 
 interface AcademyQuickViewSidebarProps {
   activeSection: AcademySection;
   onSelectSection: (section: AcademySection) => void;
-  hasConclusion?: boolean;
 }
 
 export function AcademyQuickViewSidebar({
   activeSection,
   onSelectSection,
-  hasConclusion = false,
 }: AcademyQuickViewSidebarProps) {
   // People accordion is open by default or when either sub-item is active
   const isPeopleActive =
@@ -78,17 +75,17 @@ export function AcademyQuickViewSidebar({
             <span>About Us</span>
           </button>
 
-          {/* 2. Plan */}
+          {/* 2. Activities */}
           <button
-            onClick={() => handleSelect("plan")}
+            onClick={() => handleSelect("activities")}
             className={cn(
               "w-full text-left px-5 py-3 transition-colors flex items-center justify-between",
-              activeSection === "plan"
+              activeSection === "activities"
                 ? "bg-[#1e4d2b] text-white font-bold"
                 : "text-slate-800 hover:bg-slate-50"
             )}
           >
-            <span>Plan</span>
+            <span>Activities</span>
           </button>
 
           {/* 3. People (Expandable Accordion) */}
@@ -170,21 +167,6 @@ export function AcademyQuickViewSidebar({
           >
             <span>Join Us</span>
           </button>
-
-          {/* 5. Conclusion (If exists) */}
-          {hasConclusion && (
-            <button
-              onClick={() => handleSelect("conclusion")}
-              className={cn(
-                "w-full text-left px-5 py-3 transition-colors flex items-center justify-between",
-                activeSection === "conclusion"
-                  ? "bg-[#1e4d2b] text-white font-bold"
-                  : "text-slate-800 hover:bg-slate-50"
-              )}
-            >
-              <span>Conclusion</span>
-            </button>
-          )}
         </div>
       </nav>
     </div>

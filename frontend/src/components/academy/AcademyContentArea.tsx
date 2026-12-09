@@ -6,8 +6,7 @@ import {
   Target,
   Eye,
   ListChecks,
-  Sparkles,
-  Compass,
+  Activity,
   Users,
   Handshake,
   User,
@@ -145,30 +144,22 @@ export function AcademyContentArea({
         )}
 
         {/* ============================================================ */}
-        {/* 2. PLAN */}
+        {/* 2. ACTIVITIES */}
         {/* ============================================================ */}
-        {activeSection === "plan" && (
+        {activeSection === "activities" && (
           <div className="space-y-6">
             <div className="flex items-center gap-3">
               <div className="p-2.5 rounded-lg bg-[#1e4d2b]/10 text-[#1e4d2b]">
-                <Compass className="w-6 h-6" />
+                <Activity className="w-6 h-6" />
               </div>
               <h3 className="text-xl font-bold text-slate-900 uppercase tracking-wide">
-                Plan
+                Activities
               </h3>
             </div>
 
-            {article.plan ? (
-              <div className="bg-white border border-slate-200 rounded-lg p-6 shadow-xs">
-                <p className="text-slate-800 text-base leading-relaxed whitespace-pre-line">
-                  {article.plan}
-                </p>
-              </div>
-            ) : (
-              <div className="bg-slate-50 border border-slate-200 rounded-lg p-6 text-slate-600 text-sm">
-                Plan details coming soon.
-              </div>
-            )}
+            <div className="bg-slate-50 border border-slate-200 rounded-lg p-6 text-slate-600 text-sm">
+              Activities coming soon.
+            </div>
           </div>
         )}
 
@@ -389,28 +380,6 @@ export function AcademyContentArea({
                   </div>
                 );
               })}
-            </div>
-          </div>
-        )}
-
-        {/* ============================================================ */}
-        {/* 9. CONCLUSION */}
-        {/* ============================================================ */}
-        {activeSection === "conclusion" && article.conclusion && (
-          <div className="space-y-6">
-            <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-lg bg-[#1e4d2b]/10 text-[#1e4d2b]">
-                <Sparkles className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-bold text-slate-900 uppercase tracking-wide">
-                Conclusion
-              </h3>
-            </div>
-
-            <div className="bg-slate-50 border border-slate-200 rounded-lg p-6 shadow-xs">
-              <p className="text-slate-800 text-base leading-relaxed whitespace-pre-line text-justify">
-                {article.conclusion}
-              </p>
             </div>
           </div>
         )}

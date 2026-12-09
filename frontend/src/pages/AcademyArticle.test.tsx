@@ -47,7 +47,9 @@ describe("AcademyArticle Redesign", () => {
     expect(navs.length).toBeGreaterThanOrEqual(1);
 
     expect(screen.getByRole("button", { name: /^About Us$/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /^Plan$/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Activities$/i })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Plan$/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Conclusion$/i })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /^Vision$/i })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /^Mission$/i })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /^Objectives$/i })).not.toBeInTheDocument();
@@ -64,12 +66,12 @@ describe("AcademyArticle Redesign", () => {
     expect(screen.getByText(/The mission of GCSAFS/i)).toBeInTheDocument();
   });
 
-  it("keeps the Plan section accessible from Quick View", () => {
+  it("shows the Activities section with coming soon message from Quick View", () => {
     renderComponent("sustainable-agriculture");
-    // Click Plan
-    const planBtn = screen.getByRole("button", { name: /^Plan$/i });
-    fireEvent.click(planBtn);
-    expect(screen.getByRole("heading", { name: /^Plan$/i })).toBeInTheDocument();
+    const activitiesBtn = screen.getByRole("button", { name: /^Activities$/i });
+    fireEvent.click(activitiesBtn);
+    expect(screen.getByRole("heading", { name: /^Activities$/i })).toBeInTheDocument();
+    expect(screen.getByText(/Activities coming soon/i)).toBeInTheDocument();
   });
 
   it("renders People section with Academy Head and Team", () => {

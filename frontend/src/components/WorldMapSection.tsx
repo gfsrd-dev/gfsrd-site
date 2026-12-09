@@ -244,11 +244,19 @@ function JournalCard() {
         </h3>
       </div>
       <div className="px-5 pb-5 flex-1 flex items-center justify-center">
-        <img
-          src={journalCover}
-          alt="International Journal of Sustainable Rural Development - Volume 1 Issue 1 (2022)"
-          className="w-full max-w-[280px] rounded-lg shadow-soft object-contain"
-        />
+        <a
+          href="https://journals.e-palli.com/home/index.php/ijsrd"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open International Journal of Sustainable Rural Development"
+          className="block rounded-lg overflow-hidden shadow-soft transition-transform duration-300 hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-primary"
+        >
+          <img
+            src={journalCover}
+            alt="International Journal of Sustainable Rural Development - Volume 1 Issue 1 (2022)"
+            className="w-full max-w-[280px] object-contain"
+          />
+        </a>
       </div>
     </motion.div>
   );

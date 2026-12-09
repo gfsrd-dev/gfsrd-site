@@ -22,11 +22,10 @@ export default function AcademyArticle() {
   const urlSection = searchParams.get("section") as AcademySection | null;
   const validSections: AcademySection[] = [
     "about-us",
-    "plan",
+    "activities",
     "people-head",
     "people-team",
     "join-us",
-    "conclusion",
   ];
 
   const initialSection: AcademySection =
@@ -101,7 +100,6 @@ export default function AcademyArticle() {
               <AcademyQuickViewSidebar
                 activeSection={activeSection}
                 onSelectSection={handleSelectSection}
-                hasConclusion={!!article.conclusion}
               />
 
               {/* Quick Directory Links below Quick View for Academic Navigation */}
